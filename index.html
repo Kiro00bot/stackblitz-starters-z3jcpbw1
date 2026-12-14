@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Famous Stars 💜</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f8f5ff;
+    color: #514269;
+    font-family: 'Shantell Sans', sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 45px 20px 30px;
+    background: linear-gradient(135deg, #e8dcff, #f5eaff, #e9e2ff);
+}
+
+.logo {
+    font-size: 42px;
+    font-weight: 700;
+    color: #9676c5;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin-top: 12px;
+    color: #8976a6;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #8069a5;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+nav a:hover {
+    background: #d9c7f7;
+    transform: translateY(-3px);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.intro {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.intro h2 {
+    font-size: 28px;
+    color: #8264aa;
+}
+
+.intro p {
+    margin-top: 8px;
+    color: #9b8bac;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+input, select, textarea {
+    font-family: inherit;
+}
+
+.controls input {
+    padding: 13px 20px;
+    border: 2px solid #e4d6f7;
+    border-radius: 25px;
+    background: white;
+    width: 260px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    background: #d9c7f5;
+    color: #634c88;
+    padding: 12px 20px;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+button:hover {
+    background: #c6acee;
+    transform: translateY(-2px);
+}
+
+button.active {
+    background: #a98ad4;
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 23px;
+    box-shadow: 0 6px 20px #bca8d522;
+    transition: .3s;
+    text-align: center;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.avatar {
+    height: 180px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #e9d9ff, #f8e9f7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #8264aa;
+    font-size: 20px;
+}
+
+.card p {
+    color: #a394b5;
+    font-size: 13px;
+    margin: 8px 0 14px;
+}
+
+.card button {
+    margin: 4px;
+}
+
+.favorite {
+    background: #f5eafa;
+}
+
+#result {
+    text-align: center;
+    color: #9b82bd;
+    margin: 20px;
+}
+
+.contact-section {
+    max-width: 650px;
+    margin: 45px auto 10px;
+    padding: 28px;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 6px 20px #bca8d522;
+}
+
+.contact-section h2,
+.contact-section > p {
+    text-align: center;
+}
+
+.contact-section h2 {
+    color: #8264aa;
+}
+
+.contact-section > p {
+    color: #9b8bac;
+    margin-top: 8px;
+}
+
+#contactForm {
+    display: grid;
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.form-field {
+    display: grid;
+    gap: 7px;
+}
+
+.form-field label {
+    color: #8069a5;
+    font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e4d6f7;
+    border-radius: 14px;
+    background: white;
+    color: #514269;
+    font: inherit;
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+#formStatus {
+    min-height: 1.5em;
+    color: #8069a5;
+    text-align: center;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #39274d99;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-content {
+    background: #fffaff;
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    max-width: 380px;
+    width: 100%;
+}
+
+.modal-content h2 {
+    color: #9676c5;
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    margin: 15px 0;
+    color: #867696;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    margin-top: 50px;
+    background: #eee4fc;
+    color: #9079b0;
+}
+
+@media (max-width: 600px) {
+    .contact-section {
+        margin: 30px 10px;
+        padding: 20px;
+    }
+
+    .logo {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FAMOUS STARS ✧</div>
+    <p>the world of celebrities ♡</p>
+</header>
+
+<nav aria-label="Главная навигация">
+    <a href="#home">Главная</a>
+    <a href="#stars">Знаменитости</a>
+    <a href="#favorites">Избранное ♡</a>
+</nav>
+
+<main class="container" id="home">
+
+    <section class="intro">
+        <h1>Welcome to celebrity world! 💜</h1>
+        <p>Открой для себя мир любимых знаменитостей</p>
+    </section>
+
+    <section class="controls" aria-label="Поиск и фильтры">
+        <label for="search">Поиск:</label>
+        <input type="search" id="search"
+        placeholder="🔍 Найти знаменитость...">
+
+        <button onclick="filterStars('all', this)" class="active">Все</button>
+        <button onclick="filterStars('music', this)">Музыка</button>
+        <button onclick="filterStars('cinema', this)">Кино</button>
+        <button onclick="filterStars('fashion', this)">Мода</button>
+        <button onclick="showFavorites()">♡ Избранное</button>
+        <button onclick="randomStar()">🎲 Сюрприз</button>
+    </section>
+
+    <p id="result" role="status" aria-live="polite"></p>
+
+    <section class="grid" id="stars" aria-label="Список знаменитостей">
+
+        <div class="card" data-name="dua lipa" data-category="music">
+            <div class="avatar">💜</div>
+            <h3>Dua Lipa</h3>
+            <p>Певица • Pop star</p>
+            <button onclick="details('Dua Lipa','Британская певица, известная песнями Levitating, New Rules и Houdini.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="kim kardashian" data-category="fashion">
+            <div class="avatar">💎</div>
+            <h3>Kim Kardashian</h3>
+            <p>Бизнесвумен • Модель</p>
+            <button onclick="details('Kim Kardashian','Американская медиаперсона, предпринимательница и основательница бренда SKIMS.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="sabrina carpenter" data-category="music">
+            <div class="avatar">🎀</div>
+            <h3>Sabrina Carpenter</h3>
+            <p>Певица • Актриса</p>
+            <button onclick="details('Sabrina Carpenter','Американская певица и актриса, известная песнями Espresso и Please Please Please.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="emma watson" data-category="cinema">
+            <div class="avatar">🪄</div>
+            <h3>Emma Watson</h3>
+            <p>Актриса • Активистка</p>
+            <button onclick="details('Emma Watson','Британская актриса, известная ролью Гермионы Грейнджер.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="ryan gosling" data-category="cinema">
+            <div class="avatar">🎬</div>
+            <h3>Ryan Gosling</h3>
+            <p>Актёр • Продюсер</p>
+            <button onclick="details('Ryan Gosling','Канадский актёр, известный фильмами Barbie и La La Land.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="hailey bieber" data-category="fashion">
+            <div class="avatar">🧸</div>
+            <h3>Hailey Bieber</h3>
+            <p>Модель • Предпринимательница</p>
+            <button onclick="details('Hailey Bieber','Американская модель и основательница косметического бренда Rhode.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="selena gomez" data-category="music">
+            <div class="avatar">🌷</div>
+            <h3>Selena Gomez</h3>
+            <p>Певица • Актриса</p>
+            <button onclick="details('Selena Gomez','Американская певица, актриса и предпринимательница.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="margot robbie" data-category="cinema">
+            <div class="avatar">🎀</div>
+            <h3>Margot Robbie</h3>
+            <p>Актриса • Продюсер</p>
+            <button onclick="details('Margot Robbie','Австралийская актриса и продюсер, сыгравшая главную роль в фильме Barbie.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="jungkook" data-category="music">
+            <div class="avatar">🐰</div>
+            <h3>Jungkook</h3>
+            <p>BTS • Singer</p>
+            <button onclick="details('Jungkook','Южнокорейский певец, участник группы BTS.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="madison beer" data-category="music">
+            <div class="avatar">🦢</div>
+            <h3>Madison Beer</h3>
+            <p>Певица • Songwriter</p>
+            <button onclick="details('Madison Beer','Американская певица и автор песен.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="taylor swift" data-category="music">
+            <div class="avatar">🎤</div>
+            <h3>Taylor Swift</h3>
+            <p>Певица • Songwriter</p>
+            <button onclick="details('Taylor Swift','Американская певица и автор песен.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="zendaya" data-category="cinema">
+            <div class="avatar">🎬</div>
+            <h3>Zendaya</h3>
+            <p>Актриса • Модель</p>
+            <button onclick="details('Zendaya','Американская актриса, известная фильмами Dune и Spider-Man.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="ariana grande" data-category="music">
+            <div class="avatar">🎀</div>
+            <h3>Ariana Grande</h3>
+            <p>Певица • Актриса</p>
+            <button onclick="details('Ariana Grande','Американская певица и актриса.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="jennie" data-category="fashion">
+            <div class="avatar">🖤</div>
+            <h3>Jennie</h3>
+            <p>BLACKPINK • Fashion icon</p>
+            <button onclick="details('Jennie','Южнокорейская певица, участница BLACKPINK.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="billie eilish" data-category="music">
+            <div class="avatar">🦋</div>
+            <h3>Billie Eilish</h3>
+            <p>Певица • Автор песен</p>
+            <button onclick="details('Billie Eilish','Американская певица и автор песен.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="tom holland" data-category="cinema">
+            <div class="avatar">🕷️</div>
+            <h3>Tom Holland</h3>
+            <p>Актёр • Кино</p>
+            <button onclick="details('Tom Holland','Британский актёр, известный ролью Человека-паука.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="bella hadid" data-category="fashion">
+            <div class="avatar">🪞</div>
+            <h3>Bella Hadid</h3>
+            <p>Модель • Fashion</p>
+            <button onclick="details('Bella Hadid','Американская модель.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+        <div class="card" data-name="lisa" data-category="music">
+            <div class="avatar">💗</div>
+            <h3>LISA</h3>
+            <p>BLACKPINK • Singer</p>
+            <button onclick="details('LISA','Тайская певица, рэпер и танцовщица, участница BLACKPINK.')">Подробнее ✧</button>
+            <button class="favorite" onclick="like(this)">♡</button>
+        </div>
+
+    </section>
+
+    <section class="contact-section" aria-labelledby="contact-title">
+        <h2 id="contact-title">Связаться с нами ♡</h2>
+        <p>Есть идея или вопрос? Напиши нам!</p>
+
+        <form id="contactForm" action="#" method="post">
+
+            <div class="form-field">
+                <label for="contactName">Твоё имя</label>
+                <input id="contactName" name="name"
+                type="text" required minlength="2"
+                placeholder="Например, Алия">
+            </div>
+
+            <div class="form-field">
+                <label for="contactEmail">Электронная почта</label>
+                <input id="contactEmail" name="email"
+                type="email" required
+                placeholder="name@example.com">
+            </div>
+
+            <div class="form-field">
+                <label for="contactTopic">Тема сообщения</label>
+                <select id="contactTopic" name="topic" required>
+                    <option value="" selected disabled>Выбери тему</option>
+                    <option value="suggestion">Предложение</option>
+                    <option value="question">Вопрос</option>
+                    <option value="other">Другое</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="contactMessage">Сообщение</label>
+                <textarea id="contactMessage" name="message"
+                rows="4" required minlength="10"
+                placeholder="Напиши сообщение..."></textarea>
+            </div>
+
+            <button type="submit">Отправить ♡</button>
+            <p id="formStatus" role="status" aria-live="polite"></p>
+
+        </form>
+    </section>
+
+</main>
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+    <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+        <button onclick="closeModal()">Закрыть ♡</button>
+    </div>
+</div>
+
+<footer>
+    <h3>FAMOUS STARS ♡</h3>
+    <p>Made with love and lavender ✧</p>
+    <p>© 2026 Celebrity World</p>
+</footer>
+
+<script>
+const cards = [...document.querySelectorAll('.card')];
+
+let currentFilter = 'all';
+let favorites = [];
+
+function filterStars(category, clickedButton) {
+    currentFilter = category;
+
+    cards.forEach(card => {
+        card.style.display =
+            category === 'all' ||
+            card.dataset.category === category
+            ? 'block' : 'none';
+    });
+
+    document.getElementById('search').value = '';
+    document.getElementById('result').textContent = '';
+
+    document.querySelectorAll('.controls button')
+    .forEach(btn => btn.classList.remove('active'));
+
+    if (clickedButton) {
+        clickedButton.classList.add('active');
+    }
+}
+
+document.getElementById('search').addEventListener('input', function() {
+    const value = this.value.toLowerCase();
+    let count = 0;
+
+    cards.forEach(card => {
+        const match = card.dataset.name.includes(value);
+        const categoryMatch =
+            currentFilter === 'all' ||
+            card.dataset.category === currentFilter;
+
+        card.style.display =
+            match && categoryMatch ? 'block' : 'none';
+
+        if (match && categoryMatch) count++;
+    });
+
+    document.getElementById('result').textContent =
+        count ? `Найдено: ${count} ✧` : 'Ничего не найдено ♡';
+});
+
+function like(button) {
+    const card = button.closest('.card');
+    const name = card.dataset.name;
+
+    if (favorites.includes(name)) {
+        favorites = favorites.filter(item => item !== name);
+        button.textContent = '♡';
+    } else {
+        favorites.push(name);
+        button.textContent = '♥';
+    }
+}
+
+function showFavorites() {
+    currentFilter = 'all';
+
+    cards.forEach(card => {
+        card.style.display =
+            favorites.includes(card.dataset.name)
+            ? 'block' : 'none';
+    });
+
+    document.getElementById('result').textContent =
+        'Твоё избранное ♡';
+
+    document.getElementById('search').value = '';
+}
+
+function details(name, description) {
+    document.getElementById('modalTitle').textContent = name;
+    document.getElementById('modalText').textContent = description;
+    document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+}
+
+function closeOutside(event) {
+    if (event.target.id === 'modal') {
+        closeModal();
+    }
+}
+
+function randomStar() {
+    const visible = cards.filter(card =>
+        card.style.display !== 'none'
+    );
+
+    if (!visible.length) {
+        alert('Сначала выбери категорию или сбрось поиск ♡');
+        return;
+    }
+
+    const random = visible[
+        Math.floor(Math.random() * visible.length)
+    ];
+
+    random.querySelector('button').click();
+}
+
+document.getElementById('contactForm')
+.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+    }
+
+    document.getElementById('formStatus').textContent =
+        'Спасибо! Форма заполнена правильно ♡';
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
